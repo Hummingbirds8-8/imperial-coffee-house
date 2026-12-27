@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Imperial Coffee House | 洗足池の小さなサイフォン喫茶</title>
-  <meta name="description" content="東京都大田区・洗足池の近く、商店街の奥にあるカウンター6席・テーブル2卓の小さなサイフォン喫茶「The Imperial Coffee House」のご案内です。">
+  <meta name="description" content="洗足池のほど近く、商店街の奥に佇む全10席のサイフォン珈琲専門店「The Imperial Coffee House」の公式ホームページです。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -41,7 +41,9 @@
         <div class="hero-main">
           <p class="hero-kicker">Quiet Counter &amp; Siphon Coffee</p>
           <h1 class="shop-title">The Imperial<br>Coffee House</h1>
-          <p class="shop-tagline">静かな商店街の奥で、サイフォンの珈琲を一杯ずつ。</p>
+          <p class="hero-intro">
+            洗足池のほど近く、商店街の奥に佇む全10席のサイフォン珈琲専門店です。一杯ずつ丁寧に淹れる珈琲と、静かに流れる時間をご用意してお待ちしております。朝の目覚めの一杯から、午後の読書やひと休みまで、どうぞお気軽にお立ち寄りください。
+          </p>
 
           <dl class="hero-hours" aria-label="営業時間と定休日">
             <div class="hero-hours-item">
@@ -58,11 +60,13 @@
         <p class="hero-vertical" aria-hidden="true">洗足池・商店街の奥</p>
       </div>
 
-      <aside class="notice-bar" aria-label="今日のお知らせ">
-        <span class="notice-label">今日のお知らせ</span>
-        <p class="notice-text">
-          （仮）今月も変わらず朝9時から開けています。日曜日はお休みをいただき、夜は閉めたあとのカウンターから小さなラジオをお届けしています。
-        </p>
+      <!-- トップ上部：お知らせ枠 -->
+      <aside class="notice-bar" aria-label="お知らせ">
+        <span class="notice-label">お知らせ</span>
+        <ul class="notice-list">
+          <li>冬の季節メニュー「ウインナーコーヒー」をご用意しております。</li>
+          <li>年末は12月28日（月）まで通常営業いたします。</li>
+        </ul>
       </aside>
     </div>
   </section>
@@ -76,7 +80,7 @@
           <p class="section-en">Menu</p>
           <h2 class="section-ja" id="menu-heading">お品書き</h2>
           <p class="section-lead">
-            珈琲はすべて、ご注文をいただいてからサイフォンで一杯ずつお淹れしています。
+            珈琲はすべて、ご注文をいただいてからサイフォンで一杯ずつお淹れしております。
           </p>
         </header>
 
@@ -136,9 +140,11 @@
             </div>
           </div>
 
-          <p class="menu-footnote">
-            ※価格はすべて税込みです。季節の豆や焼き菓子の内容は、その日の仕入れや仕込みにより変わります。
-          </p>
+          <div class="menu-footnote">
+            <p>※当店はすべてサイフォン抽出です（エスプレッソ系メニューのご用意はございません）。</p>
+            <p>※小さなお店のため、お席のご予約は承っておりません。</p>
+            <p>※価格はすべて税込みです。季節の豆や焼き菓子の内容は、その日の仕入れや仕込みにより変わります。</p>
+          </div>
         </div>
       </div>
     </section>
@@ -155,50 +161,30 @@
 
         <div class="section-body">
           <div class="prose-block reveal">
+            <h3 class="about-subhead">店名について</h3>
             <p>
-              洗足池の近く、商店街を少し奥へ入ったところに店があります。
-              カウンターが6席と、2人掛けのテーブルが2卓。全部で10席だけの小さな喫茶店です。
-              朝は近所の方の珈琲から始まり、昼過ぎには本を開く方がいたり、ただ湯気を眺めて一息ついたり。
-              賑やかではありませんが、静かに過ごしたいときに思い出してもらえたらうれしいです。
+              『The Imperial Coffee House』という少し仰々しい店名は、先代からそのまま受け継いだものです。由来については店主もあまり多くを語りませんが、変わらぬ味と静かな空間を今日も守っています。
             </p>
-            <p>
-              ちなみに「The Imperial Coffee House」という少し立派な店名は、先代からそのまま受け継いでいます。
-              なぜこの名前なのかは、店主もあまり話したがらないので、ぼくも詳しいところは聞いたことがありません。
-            </p>
-
-            <aside class="leo-aside" aria-label="ホームページ制作の経緯">
-              <p>
-                ※このホームページは、「今の時代、検索して出てこないのはもったいないですよ」とぼく（Leo）が押し切って作りました。
-                店主からは「余計なことをするな、最低限だけにしておけ」と釘を刺されているので、写真も飾りも置かず、文字だけで失礼します。
-              </p>
-            </aside>
           </div>
 
           <div class="staff-grid reveal">
             <article class="staff-item">
               <header class="staff-header">
                 <h3 class="staff-name">Walter</h3>
-                <p class="staff-role">店主 / Owner</p>
+                <p class="staff-role">店主・Walter</p>
               </header>
               <p class="staff-bio">
-                サイフォンの腕と豆の目利きは、この商店街で一番だと思っています。
-                普段は少し無口で、初めての方にはぶっきらぼうに見えるかもしれませんが、
-                常連のお客さんの好みやいつもの頼み方はほとんど頭に入っています。
-                店の空気を乱す派手なことが苦手で、カウンターの道具だけはいつも静かに磨いています。
+                サイフォンの抽出と豆の選定を担当。口数は少なめですが、豆の個性を引き出す確かな腕で、お好みに合わせた一杯をお出しします。
               </p>
-              <p class="walter-note">（※Walter追記：余計なことを書くな）</p>
             </article>
 
             <article class="staff-item">
               <header class="staff-header">
                 <h3 class="staff-name">Leo</h3>
-                <p class="staff-role">スタッフ / Barista Apprentice</p>
+                <p class="staff-role">スタッフ・Leo</p>
               </header>
               <p class="staff-bio">
-                このページの文章と、日曜夜の店内ラジオの係をしています。
-                もともとは都心の人気店で働いていましたが、ある日ここで飲んだサイフォン珈琲に惚れ込んでしまい、
-                休みのたびにお客として通っているうちに、いつの間にかカウンターの中で豆を挽くようになりました。
-                まだまだ教わることばかりですが、今日も一杯ずつ丁寧に淹れています。
+                都内の珈琲店を経て、当店のサイフォン珈琲に魅せられカウンターに立っています。季節メニューのご提案のほか、ホームページや店内ラジオの更新も担当。豆選びに迷われた際は、どうぞお気軽にお声がけください。
               </p>
             </article>
           </div>
@@ -216,25 +202,24 @@
         </header>
 
         <div class="section-body reveal">
-          <p class="access-lead">
-            東京都大田区・洗足池の近く、商店街の奥にあります。
-          </p>
           <p class="access-directions">
-            洗足池のほうから商店街をまっすぐ歩き、<strong>商店街のパン屋の角を曲がって三軒目</strong>です。
-            大きな看板は出ていませんが、木の扉と、朝のうちは珈琲の香りが目印になるかと思います。
+            東京都大田区・洗足池の近く。商店街をまっすぐ進み、<strong>パン屋さんの角を曲がって三軒目</strong>です。大きな看板は出しておりませんが、木の扉と珈琲の香りを目印にお越しください。
+          </p>
+          <p class="access-summary">
+            営業時間：9:00〜20:00 ／ 定休日：日曜日 ／ お席：カウンター6席・2人掛けテーブル2卓（全10席）
           </p>
 
           <ol class="route-line" aria-label="道順の目安">
             <li><span class="route-num">01</span>洗足池の近くから商店街へ</li>
             <li><span class="route-num">02</span>商店街をまっすぐ進む</li>
-            <li><span class="route-num">03</span>パン屋の角を曲がる</li>
+            <li><span class="route-num">03</span>パン屋さんの角を曲がる</li>
             <li><span class="route-num">04</span>三軒目の木の扉</li>
           </ol>
 
           <dl class="access-meta">
             <div class="access-row">
               <dt>エリア</dt>
-              <dd>東京都大田区・洗足池の近く（番地・地図表記は省略しています）</dd>
+              <dd>東京都大田区・洗足池の近く（番地・地図表記は省略しております）</dd>
             </div>
             <div class="access-row">
               <dt>営業時間</dt>
@@ -249,8 +234,8 @@
               <dd>カウンター6席・2人掛けテーブル2卓（全10席）</dd>
             </div>
             <div class="access-row">
-              <dt>ご注意</dt>
-              <dd>小さなお店のため、お席のご予約は承っておりません。ふらりとお立ち寄りください。</dd>
+              <dt>ご予約</dt>
+              <dd>小さなお店のため、お席のご予約は承っておりません。どうぞお気軽にお立ち寄りください。</dd>
             </div>
           </dl>
         </div>
@@ -265,8 +250,7 @@
           <p class="section-en">Radio &amp; Blog</p>
           <h2 class="section-ja" id="radio-heading">店内ラジオ＆放送後記</h2>
           <p class="section-lead">
-            定休日の日曜夜、閉めたあとのカウンターで録っている英会話ラジオの小さな記録です。
-            放送のあとに、Leoが3〜5行ほどの後記を書き足しています。
+            定休日の日曜夜、閉店後のカウンターから英会話ラジオをお届けしています。放送のあとに、スタッフのLeoが短い放送後記を綴っています。
           </p>
         </header>
 
@@ -289,8 +273,8 @@
               <h3 class="notepad-title" id="notepad-heading">カウンターの端にある小さなメモ帳</h3>
               <p class="notepad-body">
                 ラジオへのご感想、ふだん気になっている英語表現のリクエスト、
-                「今週の黒板」へのお返事など、なんでも気軽に書き残していってください。
-                すべてのお便りは、YouTube のコメント欄でお預かりしています。
+                「今週の黒板」へのお返事など、どうぞお気軽にお寄せください。
+                すべてのお便りは、YouTube のコメント欄にて承っております。
               </p>
               <p class="notepad-action">
                 <a class="editorial-link" href="【ここにYouTubeチャンネルURL】" target="_blank" rel="noopener noreferrer">
@@ -322,7 +306,7 @@
         <p class="footer-info">9:00〜20:00 ／ 日曜定休 ／ 東京都大田区・洗足池の近く</p>
       </div>
       <div class="footer-right">
-        <p class="footer-credit">Written by Leo（店主には「最低限だけ」と言われています）</p>
+        <p class="footer-credit">Siphon Coffee &amp; Quiet Counter</p>
         <p class="footer-meta">
           <span>&copy; The Imperial Coffee House</span>
           <a href="#top">↑ TOP</a>
