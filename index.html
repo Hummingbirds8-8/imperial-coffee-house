@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -23,7 +23,7 @@
           <li><a href="#menu" data-section="menu">お品書き</a></li>
           <li><a href="#about" data-section="about">お店と人のこと</a></li>
           <li><a href="#access" data-section="access">場所・ご案内</a></li>
-          <li><a href="#radio-blog" data-section="radio-blog">ラジオ＆後記</a></li>
+          <li><a href="#radio" data-section="radio">Podcast &amp; Radio</a></li>
         </ul>
       </nav>
     </div>
@@ -242,58 +242,44 @@
       </div>
     </section>
 
-    <!-- 5. 店内ラジオ＆放送後記（Radio & Blog） -->
-    <section class="section" id="radio-blog" aria-labelledby="radio-heading">
+    <!-- 5. 店内ラジオ＆英会話ポッドキャスト（Podcast & Radio） -->
+    <section class="section" id="radio" aria-labelledby="radio-heading">
       <div class="container section-grid">
         <header class="section-side reveal">
           <p class="section-num" aria-hidden="true">04</p>
-          <p class="section-en">Radio &amp; Blog</p>
-          <h2 class="section-ja" id="radio-heading">店内ラジオ＆放送後記</h2>
-          <p class="section-lead">
-            定休日の日曜夜、閉店後のカウンターから英会話ラジオをお届けしています。放送のあとに、スタッフのLeoが短い放送後記を綴っています。
-          </p>
+          <p class="section-en">Podcast &amp; Radio</p>
+          <h2 class="section-ja" id="radio-heading">店内ラジオ＆英会話ポッドキャスト</h2>
         </header>
 
-        <div class="section-body">
-          <!-- リスナー企画：黒板 ＆ カウンターの端のメモ帳 -->
-          <div class="listener-grid reveal">
-            <aside class="chalkboard-box" aria-labelledby="chalkboard-heading">
-              <p class="chalkboard-kicker">This Week's Board</p>
-              <h3 class="chalkboard-title" id="chalkboard-heading">今週の黒板</h3>
-              <p class="chalkboard-prompt" id="chalkboard-question">
-                冬の朝はコーヒー派？スープ派？
-              </p>
-              <p class="chalkboard-meta" id="chalkboard-meta">
-                お好きなほうと、ちょっとした理由があればラジオのコメント欄へどうぞ。
-              </p>
-            </aside>
+        <div class="section-body reveal">
+          <p class="radio-intro">
+            当店カウンターでの何気ない会話をお届けする英会話レッスン（月・水・金）と、日曜夜に定休日の店内で収録している「The Imperial Coffee House Radio」（日曜）をYouTubeにて配信しております。
+          </p>
 
-            <aside class="notepad-box" aria-labelledby="notepad-heading">
-              <p class="notepad-kicker">Counter Notepad</p>
-              <h3 class="notepad-title" id="notepad-heading">カウンターの端にある小さなメモ帳</h3>
-              <p class="notepad-body">
-                ラジオへのご感想、ふだん気になっている英語表現のリクエスト、
-                「今週の黒板」へのお返事など、どうぞお気軽にお寄せください。
-                すべてのお便りは、YouTube のコメント欄にて承っております。
-              </p>
-              <p class="notepad-action">
-                <a class="editorial-link" href="【ここにYouTubeチャンネルURL】" target="_blank" rel="noopener noreferrer">
-                  YouTubeチャンネルのコメント欄へ（【ここにYouTubeチャンネルURL】）
-                </a>
-              </p>
-            </aside>
-          </div>
+          <dl class="radio-schedule" aria-label="配信スケジュール">
+            <div class="schedule-row">
+              <dt>月・水・金</dt>
+              <dd>英会話レッスン</dd>
+            </div>
+            <div class="schedule-row">
+              <dt>日曜</dt>
+              <dd>閉店後の店内ラジオ（The Imperial Coffee House Radio）</dd>
+            </div>
+          </dl>
 
-          <!-- 放送後記ブログ一覧（posts.json から自動生成） -->
-          <div class="blog-area reveal">
-            <div class="blog-area-head">
-              <h3 class="blog-list-heading">Leoの放送後記</h3>
-              <p class="blog-count" id="posts-count" aria-live="polite"></p>
-            </div>
-            <div id="posts-container" class="posts-list" aria-live="polite">
-              <p class="posts-status">放送後記を読み込んでいます…</p>
-            </div>
-          </div>
+          <p class="radio-action">
+            <a class="radio-cta-btn" href="https://www.youtube.com/@XiwolAlowiX" target="_blank" rel="noopener noreferrer">
+              YouTubeチャンネルで聴く
+            </a>
+          </p>
+
+          <aside class="listener-note" aria-labelledby="listener-heading">
+            <p class="listener-kicker">Listener Mail</p>
+            <h3 class="listener-title" id="listener-heading">お便り・リクエスト</h3>
+            <p class="listener-body">
+              番組へのご感想、ご質問、取り上げてほしい英語表現のリクエストなどは、YouTube各動画のコメント欄にて随時受け付けております。いただいたお便りは、日曜夜の店内ラジオにてご紹介することがあります。
+            </p>
+          </aside>
         </div>
       </div>
     </section>
@@ -315,6 +301,6 @@
     </div>
   </footer>
 
-  <script src="./main.js?v=3" defer></script>
+  <script src="./main.js?v=5" defer></script>
 </body>
 </html>
