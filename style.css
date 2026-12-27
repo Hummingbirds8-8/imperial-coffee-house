@@ -1,0 +1,1654 @@
+/* ==========================================================================
+   The Imperial Coffee House — Modern Classic Kissaten Official Site
+   写真・イラスト・SVGを使わず、
+   セリフ見出し × 読みやすいゴシック本文 × 生成り・深珈琲・真鍮色・黒板で仕立てる
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-ivory: #faf7f2;
+  --bg-beige: #efe9df;
+  --bg-card: #ffffff;
+  --bg-card-soft: #fdfbf7;
+  --bg-roast: #2c1e16;
+  --bg-roast-deep: #21150f;
+  --bg-chalkboard: #2b3a32;
+  --bg-sticky: #f6ecd6;
+
+  /* Ink */
+  --ink-primary: #2a1e17;
+  --ink-body: #3e3129;
+  --ink-muted: #766558;
+  --ink-cream: #faf5ec;
+  --ink-cream-soft: #d9cbb8;
+  --ink-chalk: #f3f1ea;
+  --ink-chalk-muted: #c6d0c8;
+
+  /* Brass / Accent / Rules */
+  --accent-brass: #a68a56;
+  --accent-brass-light: #cfb37e;
+  --accent-roast: #6c4327;
+  --rule-light: #e2d8c8;
+  --rule-mid: #cbbba3;
+  --rule-dark: #8c745b;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 16px rgba(44, 30, 22, 0.05);
+  --shadow-md: 0 12px 30px rgba(44, 30, 22, 0.07), 0 2px 6px rgba(44, 30, 22, 0.04);
+  --shadow-board: 0 14px 32px rgba(24, 18, 14, 0.16);
+
+  /* Typography */
+  --font-serif-ja: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  --font-serif-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+  --font-sans: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+
+  --max-width: 960px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-ivory);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  line-height: 1.88;
+  letter-spacing: 0.03em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent-roast);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--ink-primary);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.65rem 1.1rem;
+  background: var(--bg-roast);
+  color: var(--ink-cream);
+  font-size: 0.85rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   Top Header Bar (店名 + 横並びナビゲーション)
+   ========================================================================== */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(250, 247, 242, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule-light);
+  box-shadow: 0 2px 10px rgba(44, 30, 22, 0.04);
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.brand-logo-en {
+  font-family: var(--font-serif-en);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.brand-logo-ja {
+  font-family: var(--font-serif-ja);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 1.8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0.2rem 0.35rem;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-primary);
+}
+
+.nav-en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 0.82rem;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  color: var(--accent-brass);
+}
+
+.nav-ja {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible,
+.nav-list a.is-active {
+  border-bottom-color: var(--accent-brass);
+}
+
+.nav-list a:hover .nav-ja,
+.nav-list a.is-active .nav-ja {
+  color: var(--accent-roast);
+}
+
+/* ==========================================================================
+   1. First View (深い珈琲色 #2C1E16 + 真鍮色 #A68A56 の二重線フレーム)
+   ========================================================================== */
+
+.hero-stage {
+  background-color: var(--bg-roast);
+  background-image:
+    radial-gradient(ellipse at 50% 25%, rgba(166, 138, 86, 0.18) 0%, rgba(44, 30, 22, 0.4) 55%, rgba(26, 16, 11, 0.88) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 245, 228, 0.018) 0px,
+      rgba(255, 245, 228, 0.018) 1px,
+      transparent 1px,
+      transparent 30px
+    );
+  color: var(--ink-cream);
+  padding: 3.4rem 0 6rem;
+  border-bottom: 3px solid var(--accent-brass);
+}
+
+.hero-frame {
+  position: relative;
+  padding: 2.8rem 2.6rem 2.9rem;
+  border: 1px solid rgba(166, 138, 86, 0.72);
+  box-shadow:
+    inset 0 0 0 7px var(--bg-roast),
+    inset 0 0 0 8px rgba(166, 138, 86, 0.36);
+}
+
+/* 四隅の繊細な真鍮L字コーナー飾り（CSSのみ） */
+.hero-frame::before,
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.hero-frame::before {
+  top: 13px;
+  background:
+    linear-gradient(to right, var(--accent-brass-light), var(--accent-brass-light)) left top / 18px 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brass-light), var(--accent-brass-light)) left top / 1px 18px no-repeat,
+    linear-gradient(to left, var(--accent-brass-light), var(--accent-brass-light)) right top / 18px 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brass-light), var(--accent-brass-light)) right top / 1px 18px no-repeat;
+}
+
+.hero-frame::after {
+  bottom: 13px;
+  background:
+    linear-gradient(to right, var(--accent-brass-light), var(--accent-brass-light)) left bottom / 18px 1px no-repeat,
+    linear-gradient(to top, var(--accent-brass-light), var(--accent-brass-light)) left bottom / 1px 18px no-repeat,
+    linear-gradient(to left, var(--accent-brass-light), var(--accent-brass-light)) right bottom / 18px 1px no-repeat,
+    linear-gradient(to top, var(--accent-brass-light), var(--accent-brass-light)) right bottom / 1px 18px no-repeat;
+}
+
+.hero-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 2.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-cream-soft);
+  opacity: 0.88;
+}
+
+.meta-dot {
+  color: var(--accent-brass-light);
+}
+
+.hero-body {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr 2.2rem;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.hero-vertical-note {
+  margin: 0;
+  justify-self: center;
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif-ja);
+  font-size: 0.8rem;
+  letter-spacing: 0.34em;
+  color: rgba(217, 203, 184, 0.56);
+  user-select: none;
+}
+
+.hero-center {
+  text-align: center;
+}
+
+.monogram-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.2rem;
+}
+
+.monogram-rule {
+  display: inline-block;
+  width: 2.8rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent-brass));
+}
+
+.monogram-seal .monogram-rule:last-child {
+  background: linear-gradient(to left, transparent, var(--accent-brass));
+}
+
+.monogram-mark {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid rgba(166, 138, 86, 0.65);
+  font-family: var(--font-serif-en);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--accent-brass-light);
+}
+
+.shop-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-brass-light);
+}
+
+.shop-title {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-weight: 500;
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  color: #fdf9f2;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.shop-tagline {
+  margin: 1.3rem auto 0;
+  max-width: 34rem;
+  font-family: var(--font-serif-ja);
+  font-size: 1.04rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-cream-soft);
+}
+
+.shop-hours {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem 2rem;
+  margin: 2.3rem auto 0;
+  padding: 0.9rem 2.2rem;
+  background: rgba(250, 245, 236, 0.05);
+  border-top: 1px solid rgba(166, 138, 86, 0.55);
+  border-bottom: 1px solid rgba(166, 138, 86, 0.55);
+}
+
+.hours-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.hours-item dt {
+  font-family: var(--font-serif-en);
+  font-size: 0.84rem;
+  letter-spacing: 0.18em;
+  color: var(--accent-brass-light);
+}
+
+.hours-item dd {
+  margin: 0;
+  font-family: var(--font-serif-ja);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #fdf9f2;
+}
+
+.hours-divider {
+  width: 1px;
+  height: 1.1rem;
+  background-color: rgba(166, 138, 86, 0.42);
+}
+
+.hero-bottom-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.2rem;
+}
+
+.hero-bottom-ornament span:first-child,
+.hero-bottom-ornament span:last-child {
+  width: 4.5rem;
+  height: 1px;
+  background-color: rgba(166, 138, 86, 0.38);
+}
+
+.ornament-diamond {
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent-brass-light);
+  transform: rotate(45deg);
+}
+
+/* 重なり合う「今日のお知らせ」 */
+.notice-band {
+  background-color: var(--bg-ivory);
+  padding-bottom: 0.4rem;
+}
+
+.notice-wrap {
+  margin-top: -3.1rem;
+  position: relative;
+  z-index: 5;
+}
+
+.notice-strip {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.35rem 1.85rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-mid);
+  border-top: 3px solid var(--accent-brass);
+  box-shadow: var(--shadow-md);
+}
+
+.notice-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.notice-en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-brass);
+}
+
+.notice-label {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--accent-roast);
+  padding: 0.12rem 0.6rem;
+  border: 1px solid var(--rule-light);
+  background-color: var(--bg-ivory);
+}
+
+.notice-text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+/* ==========================================================================
+   Common Sections (背景色を #FAF7F2 と #EFE9DF で交互に切替)
+   ========================================================================== */
+
+.section {
+  padding: 5.2rem 0;
+  scroll-margin-top: 4.8rem;
+}
+
+.section-ivory {
+  background-color: var(--bg-ivory);
+}
+
+.section-beige {
+  background-color: var(--bg-beige);
+  border-top: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.section-index {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-serif-en);
+  font-size: 0.88rem;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+
+.section-en {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 1.38rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-brass);
+}
+
+.section-ja {
+  margin: 0.18rem 0 0;
+  font-family: var(--font-serif-ja);
+  font-size: 1.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-primary);
+}
+
+.section-ja::after {
+  content: "";
+  display: block;
+  width: 3.4rem;
+  height: 1px;
+  margin: 1rem auto 0;
+  background: linear-gradient(to right, transparent, var(--accent-brass), transparent);
+}
+
+.section-lead {
+  margin: 1.25rem auto 0;
+  max-width: 38rem;
+  font-size: 0.94rem;
+  color: var(--ink-body);
+}
+
+/* 控えめなスクロール表示アニメーション */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   2. お品書き（Menu）— 2カラム喫茶店メニュー表＋点線リーダー
+   ========================================================================== */
+
+.menu-booklet {
+  padding: 0.85rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-mid);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-booklet-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 2.5rem;
+  padding: 2.5rem 2.4rem;
+  border: 1px solid var(--rule-light);
+  background-color: var(--bg-card-soft);
+}
+
+.menu-booklet-inner::before,
+.menu-booklet-inner::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.menu-booklet-inner::before {
+  top: 10px;
+  background:
+    linear-gradient(to right, var(--accent-brass), var(--accent-brass)) left top / 14px 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brass), var(--accent-brass)) left top / 1px 14px no-repeat,
+    linear-gradient(to left, var(--accent-brass), var(--accent-brass)) right top / 14px 1px no-repeat,
+    linear-gradient(to bottom, var(--accent-brass), var(--accent-brass)) right top / 1px 14px no-repeat;
+}
+
+.menu-booklet-inner::after {
+  bottom: 10px;
+  background:
+    linear-gradient(to right, var(--accent-brass), var(--accent-brass)) left bottom / 14px 1px no-repeat,
+    linear-gradient(to top, var(--accent-brass), var(--accent-brass)) left bottom / 1px 14px no-repeat,
+    linear-gradient(to left, var(--accent-brass), var(--accent-brass)) right bottom / 14px 1px no-repeat,
+    linear-gradient(to top, var(--accent-brass), var(--accent-brass)) right bottom / 1px 14px no-repeat;
+}
+
+.menu-spine {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--rule-mid) 15%,
+    var(--rule-mid) 85%,
+    transparent
+  );
+}
+
+.menu-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-group-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.45rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.menu-roman {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.05rem;
+  height: 2.05rem;
+  margin-top: 0.1rem;
+  border: 1px solid var(--rule-mid);
+  font-family: var(--font-serif-en);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--accent-roast);
+  background-color: var(--bg-ivory);
+}
+
+.menu-group-title {
+  margin: 0;
+  font-family: var(--font-serif-ja);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.menu-group-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.72rem 0.45rem;
+  border-radius: 3px;
+  font-size: 0.97rem;
+  transition: background-color 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: rgba(166, 138, 86, 0.09);
+}
+
+.item-name {
+  flex-shrink: 0;
+  font-family: var(--font-serif-ja);
+  font-weight: 500;
+  font-size: 1.02rem;
+  color: var(--ink-primary);
+}
+
+.item-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--rule-dark);
+  opacity: 0.65;
+  transform: translateY(-0.28em);
+}
+
+.item-price {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--accent-roast);
+}
+
+.menu-stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: auto 0 0;
+  padding-top: 1.8rem;
+  font-family: var(--font-serif-en);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+  border-top: 1px dashed var(--rule-light);
+}
+
+.menu-footnote {
+  margin: 1.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. お店と人のこと（About）— エディトリアル紹介＋2カラム人物カード
+   ========================================================================== */
+
+.about-editorial {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 2.6rem;
+  align-items: start;
+  max-width: 52rem;
+  margin: 0 auto 3.5rem;
+}
+
+.about-pullquote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.6rem 1.2rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-mid);
+  box-shadow: var(--shadow-sm);
+}
+
+.pullquote-vertical {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif-ja);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1.7;
+  color: var(--ink-primary);
+}
+
+.pullquote-caption {
+  margin: 1.2rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rule-light);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.prose-block {
+  font-size: 0.95rem;
+}
+
+.prose-block p {
+  margin: 0 0 1.3rem;
+}
+
+.prose-lead::first-letter {
+  float: left;
+  margin-top: 0.1rem;
+  padding-right: 0.4rem;
+  font-family: var(--font-serif-ja);
+  font-size: 2.65rem;
+  line-height: 1.02;
+  font-weight: 500;
+  color: var(--accent-roast);
+}
+
+.leo-aside {
+  margin-top: 1.6rem;
+  padding: 1.2rem 1.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-light);
+  border-left: 3px solid var(--accent-brass);
+  box-shadow: var(--shadow-sm);
+}
+
+.leo-aside-tag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent-roast);
+}
+
+.leo-aside p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--ink-body);
+}
+
+.staff-section-label {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.8rem;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.staff-section-label::before,
+.staff-section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--rule-mid);
+}
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8rem;
+}
+
+.staff-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.95rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-light);
+  border-top: 3px solid var(--bg-roast);
+  box-shadow: var(--shadow-sm);
+}
+
+.staff-leo {
+  border-top-color: var(--accent-brass);
+}
+
+/* 活字の透かしイニシャル（画像なし） */
+.staff-card::after {
+  content: attr(data-initial);
+  position: absolute;
+  right: 1.1rem;
+  top: -0.4rem;
+  font-family: var(--font-serif-en);
+  font-size: 7.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-roast);
+  opacity: 0.055;
+  pointer-events: none;
+  user-select: none;
+}
+
+.staff-header {
+  position: relative;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.staff-role {
+  margin: 0;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.staff-name {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-serif-en);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.staff-bio {
+  position: relative;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.88;
+  color: var(--ink-body);
+}
+
+/* Walter追記：色を変えた付箋風・注釈風 */
+.walter-note {
+  position: relative;
+  display: inline-block;
+  margin: 1.3rem 0 0;
+  padding: 0.58rem 1rem;
+  background-color: var(--bg-sticky);
+  border: 1px solid #d7c39c;
+  border-left: 3px solid var(--bg-roast);
+  box-shadow: 0 3px 8px rgba(44, 30, 22, 0.06);
+  font-family: var(--font-serif-ja);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transform: rotate(-0.8deg);
+}
+
+/* ==========================================================================
+   4. 場所・ご案内（Access）— 活版ショップカード
+   ========================================================================== */
+
+.shop-card {
+  max-width: 48rem;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-mid);
+  box-shadow: var(--shadow-md);
+  outline: 1px solid var(--rule-light);
+  outline-offset: -8px;
+}
+
+.shop-card-head {
+  padding: 1.65rem 2.2rem 1.4rem;
+  background-color: var(--bg-card-soft);
+  border-bottom: 1px solid var(--rule-light);
+  text-align: center;
+}
+
+.shop-card-kicker {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+}
+
+.shop-card-brand {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+}
+
+.shop-card-body {
+  padding: 2.2rem 2.4rem 2.4rem;
+}
+
+.access-lead {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-serif-ja);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.access-directions {
+  margin: 0 0 1.85rem;
+  font-size: 0.94rem;
+  color: var(--ink-body);
+}
+
+.access-directions strong {
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: linear-gradient(transparent 68%, rgba(166, 138, 86, 0.28) 68%);
+  padding: 0 0.15em;
+}
+
+.route-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 1.15rem 1.05rem;
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--rule-light);
+}
+
+.route-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding-right: 0.7rem;
+}
+
+.route-steps li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -0.32rem;
+  top: 0.1rem;
+  font-size: 0.8rem;
+  color: var(--accent-brass);
+}
+
+.route-num {
+  font-family: var(--font-serif-en);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-brass);
+}
+
+.route-text {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.access-meta {
+  margin: 0;
+  border-top: 1px solid var(--rule-light);
+}
+
+.access-row {
+  display: grid;
+  grid-template-columns: 7.4rem 1fr;
+  gap: 0.85rem;
+  padding: 0.82rem 0;
+  border-bottom: 1px solid var(--rule-light);
+  font-size: 0.92rem;
+}
+
+.access-row dt {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding-top: 0.1rem;
+}
+
+.access-row dd {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   5. 店内ラジオ＆放送後記（Radio & Blog）
+   ========================================================================== */
+
+.listener-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-bottom: 3.6rem;
+  align-items: stretch;
+}
+
+/* 今週の黒板（#2B3A32 + 白文字 + 木枠） */
+.chalkboard-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-chalkboard);
+  background-image:
+    radial-gradient(ellipse at 30% 28%, rgba(255, 255, 255, 0.07), transparent 58%),
+    radial-gradient(ellipse at 80% 78%, rgba(255, 255, 255, 0.035), transparent 52%);
+  color: var(--ink-chalk);
+  border: 9px solid #593f2b;
+  border-top-color: #6b4e37;
+  border-bottom-color: #463020;
+  box-shadow:
+    var(--shadow-board),
+    inset 0 0 0 1px rgba(243, 241, 234, 0.22),
+    inset 0 0 26px rgba(0, 0, 0, 0.28);
+}
+
+.chalkboard-inner {
+  padding: 1.9rem 1.85rem 1.7rem;
+}
+
+.chalkboard-kicker {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-chalk-muted);
+}
+
+.chalkboard-title {
+  margin: 0.2rem 0 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed rgba(243, 241, 234, 0.36);
+  font-family: var(--font-serif-ja);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+}
+
+.chalkboard-prompt {
+  margin: 0 0 1.2rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(243, 241, 234, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  font-family: var(--font-serif-ja);
+  font-size: 1.22rem;
+  line-height: 1.65;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.chalkboard-meta {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--ink-chalk-muted);
+}
+
+.chalk-tray {
+  height: 10px;
+  margin: 0 1.4rem;
+  border-top: 2px solid rgba(255, 240, 220, 0.18);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    transparent 62%,
+    rgba(246, 242, 234, 0.7) 62%,
+    rgba(246, 242, 234, 0.7) 74%,
+    transparent 74%,
+    transparent 79%,
+    rgba(224, 198, 150, 0.55) 79%,
+    rgba(224, 198, 150, 0.55) 86%,
+    transparent 86%
+  );
+}
+
+/* カウンターの端にある小さなメモ帳 */
+.notepad-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.15rem 1.9rem 1.85rem 2.65rem;
+  background-color: #fcf8ee;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent 0,
+      transparent 1.85rem,
+      rgba(148, 76, 54, 0.24) 1.85rem,
+      rgba(148, 76, 54, 0.24) calc(1.85rem + 1px),
+      transparent calc(1.85rem + 1px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 1.9rem,
+      rgba(140, 116, 91, 0.16) 1.9rem,
+      rgba(140, 116, 91, 0.16) calc(1.9rem + 1px)
+    );
+  border: 1px solid var(--rule-mid);
+  box-shadow: var(--shadow-md);
+}
+
+.notepad-box::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 5.4rem;
+  height: 20px;
+  transform: translateX(-50%) rotate(-1.4deg);
+  background-color: rgba(196, 174, 138, 0.72);
+  border-left: 1px dashed rgba(140, 116, 91, 0.35);
+  border-right: 1px dashed rgba(140, 116, 91, 0.35);
+  box-shadow: 0 2px 5px rgba(44, 30, 22, 0.08);
+}
+
+.notepad-kicker {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.notepad-title {
+  margin: 0.2rem 0 0.95rem;
+  font-family: var(--font-serif-ja);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.notepad-body {
+  margin: 0 0 1.35rem;
+  font-size: 0.9rem;
+  line-height: 1.88;
+  color: var(--ink-body);
+}
+
+.notepad-action {
+  margin: auto 0 0;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--bg-roast);
+  color: var(--bg-roast);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background-color: var(--bg-roast);
+  color: var(--ink-cream);
+}
+
+/* 放送後記ブログ一覧 */
+.blog-area-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.blog-list-en {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 0.94rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-brass);
+}
+
+.blog-list-heading {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-serif-ja);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ink-primary);
+}
+
+.blog-count {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.post-card {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0 2.1rem;
+  padding: 2rem 2.1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-light);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.post-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: 1.4rem;
+  border-right: 1px solid var(--rule-light);
+}
+
+.post-date-year {
+  font-family: var(--font-serif-en);
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.post-date-md {
+  margin: 0.05rem 0 0.45rem;
+  font-family: var(--font-serif-en);
+  font-size: 2.05rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.post-date-full {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.post-episode {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--rule-mid);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent-roast);
+}
+
+.post-content {
+  min-width: 0;
+}
+
+.post-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif-ja);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.post-body {
+  margin: 0 0 1.3rem;
+  font-size: 0.94rem;
+  line-height: 1.9;
+  color: var(--ink-body);
+}
+
+.post-body p {
+  margin: 0 0 0.72rem;
+}
+
+.post-body p:last-child {
+  margin-bottom: 0;
+}
+
+.post-chalkboard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.85rem;
+  margin: 0 0 1.25rem;
+  padding: 0.78rem 1.1rem;
+  background-color: var(--bg-chalkboard);
+  color: var(--ink-chalk);
+  border-left: 3px solid var(--accent-brass);
+  font-size: 0.88rem;
+}
+
+.post-chalkboard-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-brass-light);
+}
+
+.post-footer {
+  padding-top: 1rem;
+  border-top: 1px dashed var(--rule-light);
+}
+
+.post-youtube-link {
+  display: inline-block;
+  padding: 0.58rem 1.15rem;
+  background-color: var(--bg-roast);
+  border: 1px solid var(--bg-roast);
+  color: var(--ink-cream);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.post-youtube-link:hover,
+.post-youtube-link:focus-visible {
+  background-color: var(--accent-roast);
+  border-color: var(--accent-roast);
+  color: #ffffff;
+}
+
+.posts-status {
+  margin: 0;
+  padding: 1.8rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--rule-light);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Footer (深いブラウンの帯フッター)
+   ========================================================================== */
+
+.site-footer {
+  padding: 3.6rem 0 3.8rem;
+  background-color: var(--bg-roast);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(166, 138, 86, 0.14), transparent 60%);
+  border-top: 3px solid var(--accent-brass);
+  color: var(--ink-cream-soft);
+  text-align: center;
+}
+
+.footer-inner p {
+  margin: 0 0 0.5rem;
+}
+
+.footer-monogram {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.22rem 0.8rem;
+  border: 1px solid rgba(166, 138, 86, 0.5);
+  font-family: var(--font-serif-en);
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  color: var(--accent-brass-light);
+}
+
+.footer-brand {
+  font-family: var(--font-serif-en);
+  font-size: 1.48rem;
+  letter-spacing: 0.06em;
+  color: #fdf9f2;
+}
+
+.footer-info,
+.footer-credit,
+.footer-copy {
+  font-size: 0.83rem;
+}
+
+.footer-copy {
+  font-family: var(--font-serif-en);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  color: rgba(217, 203, 184, 0.78);
+}
+
+.footer-rule {
+  width: 3.2rem;
+  height: 1px;
+  margin: 1.2rem auto;
+  background-color: rgba(166, 138, 86, 0.45);
+}
+
+.footer-top-link {
+  margin-top: 1.35rem !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.footer-top-link a {
+  color: var(--accent-brass-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(207, 179, 126, 0.42);
+  padding-bottom: 0.15rem;
+}
+
+.footer-top-link a:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ==========================================================================
+   Responsive (Tablet & Smartphone)
+   ========================================================================== */
+
+@media (max-width: 840px) {
+  .top-bar-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .brand-logo {
+    align-items: center;
+  }
+
+  .nav-list {
+    justify-content: center;
+    gap: 0.2rem 1.25rem;
+  }
+
+  .hero-body {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-vertical-note {
+    display: none;
+  }
+
+  .menu-booklet-inner {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    padding: 1.85rem 1.5rem;
+  }
+
+  .menu-spine {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--rule-mid), transparent);
+  }
+
+  .about-editorial {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .about-pullquote {
+    padding: 1.1rem 1.3rem;
+  }
+
+  .pullquote-vertical {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.16em;
+  }
+
+  .pullquote-caption {
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+  }
+
+  .route-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+  }
+
+  .route-steps li:nth-child(2n)::after {
+    display: none;
+  }
+
+  .post-card {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .post-stamp {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.85rem;
+    padding-right: 0;
+    padding-bottom: 0.85rem;
+    border-right: none;
+    border-bottom: 1px solid var(--rule-light);
+  }
+
+  .post-date-md {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+
+  .post-episode {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-stage {
+    padding: 1.8rem 0 4.6rem;
+  }
+
+  .hero-frame {
+    padding: 1.6rem 1.25rem 1.8rem;
+  }
+
+  .hours-divider {
+    display: none;
+  }
+
+  .shop-hours {
+    padding: 0.8rem 1.2rem;
+    gap: 0.45rem 1.4rem;
+  }
+
+  .notice-strip {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .nav-en {
+    font-size: 0.72rem;
+  }
+
+  .nav-ja {
+    font-size: 0.76rem;
+  }
+
+  .section {
+    padding: 3.6rem 0;
+  }
+
+  .staff-grid,
+  .listener-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-card,
+  .shop-card-body,
+  .post-card {
+    padding: 1.5rem 1.35rem;
+  }
+
+  .notepad-box {
+    padding: 2rem 1.35rem 1.5rem 2.2rem;
+    background-image:
+      linear-gradient(
+        to right,
+        transparent 0,
+        transparent 1.45rem,
+        rgba(148, 76, 54, 0.24) 1.45rem,
+        rgba(148, 76, 54, 0.24) calc(1.45rem + 1px),
+        transparent calc(1.45rem + 1px)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 1.9rem,
+        rgba(140, 116, 91, 0.16) 1.9rem,
+        rgba(140, 116, 91, 0.16) calc(1.9rem + 1px)
+      );
+  }
+
+  .access-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
