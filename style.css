@@ -630,272 +630,96 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   5. 店内ラジオ＆放送後記（Radio & Blog）
+   5. 店内ラジオ＆英会話ポッドキャスト（Podcast & Radio）
    ========================================================================== */
 
-.listener-grid {
+.radio-intro {
+  margin: 0 0 2rem;
+  max-width: 40rem;
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: var(--ink-body);
+}
+
+.radio-schedule {
+  margin: 0 0 2.2rem;
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.schedule-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.8rem;
-  margin-bottom: 3.8rem;
-  align-items: stretch;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.92rem;
 }
 
-/* 今週の黒板：明るい紙面の中で唯一の静かなダークアクセント */
-.chalkboard-box {
-  display: flex;
-  flex-direction: column;
-  padding: 2rem 1.9rem;
-  background-color: var(--bg-chalk);
-  color: var(--ink-chalk);
-  outline: 1px solid rgba(244, 242, 236, 0.18);
-  outline-offset: -8px;
-}
-
-.chalkboard-kicker {
-  margin: 0;
-  font-family: var(--font-serif-en);
-  font-style: italic;
-  font-size: 0.88rem;
-  letter-spacing: 0.12em;
-  color: var(--ink-chalk-muted);
-}
-
-.chalkboard-title {
-  margin: 0.18rem 0 1.2rem;
-  padding-bottom: 0.7rem;
-  border-bottom: 1px solid rgba(244, 242, 236, 0.22);
+.schedule-row dt {
   font-family: var(--font-serif-ja);
-  font-size: 1.08rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+  color: var(--accent-coffee);
+}
+
+.schedule-row dd {
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.radio-action {
+  margin: 0 0 2.8rem;
+}
+
+.radio-cta-btn {
+  display: inline-block;
+  padding: 0.85rem 2.1rem;
+  background-color: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  color: var(--bg-washi);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.radio-cta-btn:hover,
+.radio-cta-btn:focus-visible {
+  background-color: var(--accent-coffee);
+  border-color: var(--accent-coffee);
   color: #ffffff;
 }
 
-.chalkboard-prompt {
-  margin: 0 0 1.2rem;
-  font-family: var(--font-serif-ja);
-  font-size: 1.2rem;
-  line-height: 1.65;
-  letter-spacing: 0.06em;
-  color: #ffffff;
-}
-
-.chalkboard-meta {
-  margin: auto 0 0;
-  font-size: 0.81rem;
-  line-height: 1.75;
-  color: var(--ink-chalk-muted);
-}
-
-/* カウンターの端にある小さなメモ帳（繊細な罫線のみ・装飾を引き算） */
-.notepad-box {
-  display: flex;
-  flex-direction: column;
-  padding: 2rem 1.9rem;
-  background-color: var(--bg-note);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 1.95rem,
-    rgba(132, 121, 109, 0.14) 1.95rem,
-    rgba(132, 121, 109, 0.14) calc(1.95rem + 1px)
-  );
+.listener-note {
+  padding: 1.8rem 2rem;
+  background-color: var(--bg-sand);
   border-top: 1px solid var(--ink-primary);
   border-bottom: 1px solid var(--hairline-strong);
 }
 
-.notepad-kicker {
+.listener-kicker {
   margin: 0;
   font-family: var(--font-serif-en);
   font-style: italic;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   letter-spacing: 0.1em;
-  color: var(--ink-muted);
+  color: var(--accent-brass);
 }
 
-.notepad-title {
-  margin: 0.18rem 0 1rem;
+.listener-title {
+  margin: 0.2rem 0 0.85rem;
   font-family: var(--font-serif-ja);
   font-size: 1.08rem;
   font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--ink-primary);
 }
 
-.notepad-body {
-  margin: 0 0 1.4rem;
-  font-size: 0.88rem;
+.listener-body {
+  margin: 0;
+  font-size: 0.9rem;
   line-height: 1.9;
   color: var(--ink-body);
-}
-
-.notepad-action {
-  margin: auto 0 0;
-}
-
-.editorial-link {
-  display: inline-block;
-  padding: 0.55rem 0.95rem;
-  border: 1px solid var(--ink-primary);
-  background-color: var(--bg-washi);
-  font-size: 0.82rem;
-  text-decoration: none;
-  word-break: break-all;
-}
-
-.editorial-link:hover,
-.editorial-link:focus-visible {
-  background-color: var(--ink-primary);
-  color: var(--bg-washi);
-}
-
-/* 放送後記ブログ一覧（極細ラインで区切る雑誌の連載欄） */
-.blog-area-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 0.8rem;
-  border-bottom: 1px solid var(--ink-primary);
-}
-
-.blog-list-heading {
-  margin: 0;
-  font-family: var(--font-serif-ja);
-  font-size: 1.16rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--ink-primary);
-}
-
-.blog-count {
-  margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-muted);
-}
-
-.posts-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.post-card {
-  display: grid;
-  grid-template-columns: 8.5rem 1fr;
-  gap: 0.8rem 2rem;
-  padding: 2.2rem 0;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.post-stamp {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.post-date-year {
-  font-family: var(--font-serif-en);
-  font-size: 0.82rem;
-  letter-spacing: 0.16em;
-  color: var(--ink-muted);
-}
-
-.post-date-md {
-  margin: 0.05rem 0 0.3rem;
-  font-family: var(--font-serif-en);
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--ink-primary);
-}
-
-.post-date-full {
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
-.post-episode {
-  display: inline-block;
-  margin-top: 0.65rem;
-  padding: 0.14rem 0.5rem;
-  border: 1px solid var(--hairline-strong);
-  font-size: 0.72rem;
-  color: var(--accent-coffee);
-}
-
-.post-content {
-  min-width: 0;
-}
-
-.post-title {
-  margin: 0 0 0.95rem;
-  font-family: var(--font-serif-ja);
-  font-size: 1.18rem;
-  font-weight: 500;
-  line-height: 1.55;
-  color: var(--ink-primary);
-}
-
-.post-body {
-  margin: 0 0 1.25rem;
-  font-size: 0.92rem;
-  line-height: 1.92;
-  color: var(--ink-body);
-}
-
-.post-body p {
-  margin: 0 0 0.7rem;
-}
-
-.post-body p:last-child {
-  margin-bottom: 0;
-}
-
-.post-chalkboard {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.3rem 0.85rem;
-  margin: 0 0 1.2rem;
-  padding: 0.65rem 0.95rem;
-  background-color: var(--bg-sand);
-  border-left: 2px solid var(--bg-chalk);
-  font-size: 0.85rem;
-  color: var(--ink-primary);
-}
-
-.post-chalkboard-label {
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-muted);
-}
-
-.post-footer {
-  padding-top: 0.3rem;
-}
-
-.post-youtube-link {
-  display: inline-block;
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--hairline-strong);
-  font-size: 0.83rem;
-  text-decoration: none;
-  word-break: break-all;
-}
-
-.post-youtube-link:hover,
-.post-youtube-link:focus-visible {
-  background-color: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--bg-washi);
-}
-
-.posts-status {
-  margin: 0;
-  padding: 2rem 0;
-  font-size: 0.88rem;
-  color: var(--ink-muted);
 }
 
 /* ==========================================================================
@@ -1025,37 +849,19 @@ a:focus-visible {
   }
 
   .menu-columns,
-  .staff-grid,
-  .listener-grid {
+  .staff-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
 
-  .post-card {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-    padding: 1.8rem 0;
-  }
-
-  .post-stamp {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.75rem;
-  }
-
-  .post-date-md {
-    margin: 0;
-    font-size: 1.35rem;
-  }
-
-  .post-episode {
-    margin-top: 0;
-  }
-
+  .schedule-row,
   .access-row {
     grid-template-columns: 1fr;
     gap: 0.15rem;
+  }
+
+  .listener-note {
+    padding: 1.5rem 1.35rem;
   }
 
   .footer-right {
