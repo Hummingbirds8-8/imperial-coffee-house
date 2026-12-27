@@ -1,33 +1,40 @@
 /* ==========================================================================
-   The Imperial Coffee House — &Premium / Editorial Minimal Kissaten Theme
-   明るい生成り和紙 × 極細の罫線 × たっぷりの余白
-   写真・イラスト・過度な枠線を使わず、活字と間合いで素朴におしゃれに見せる
+   The Imperial Coffee House — Warm Neighborhood Kissaten Theme
+   洗足池の商店街の奥にある、あたたかくて少し懐かしい街の喫茶店
+   生成り紙 × 焙煎ブラウン × 純喫茶の深緑（写真・イラスト不使用）
    ========================================================================== */
 
 :root {
-  /* Washi Paper & Espresso Ink Palette */
-  --bg-washi: #fbf9f4;
-  --bg-sand: #f4f0e8;
-  --bg-note: #f7f3ea;
-  --bg-chalk: #2b3831;
-  --bg-footer: #261f1a;
+  /* Warm Paper, Roasted Wood & Kissaten Green */
+  --bg-cream: #f6efe2;
+  --bg-warm: #ede2d0;
+  --bg-paper: #fcf8f0;
+  --bg-paper-tint: #f8f1e4;
+  --bg-wood: #3e281b;
 
-  --ink-primary: #231d18;
-  --ink-body: #473e36;
-  --ink-muted: #84796d;
-  --ink-chalk: #f4f2ec;
-  --ink-chalk-muted: #c2ccc5;
+  --ink-primary: #342217;
+  --ink-body: #4d3a2d;
+  --ink-muted: #7e6958;
+  --ink-cream: #f8f2e6;
 
-  --accent-coffee: #6b462b;
-  --accent-brass: #9b8053;
-  --hairline: #dfd8cb;
-  --hairline-strong: #c5bba9;
+  --accent-roast: #734325;
+  --accent-green: #2f5241;
+  --accent-green-soft: #e6eee9;
+  --accent-amber: #a87b43;
+
+  --border-soft: #dfd2be;
+  --border-mid: #c5b296;
+  --border-wood: #6e4e37;
+
+  --shadow-soft: 0 6px 20px rgba(52, 34, 23, 0.06);
+  --shadow-card: 0 10px 26px rgba(52, 34, 23, 0.08);
 
   --font-serif-ja: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --font-serif-en: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
   --font-sans: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
 
-  --max-width: 980px;
+  --radius: 6px;
+  --max-width: 860px;
 }
 
 *,
@@ -43,7 +50,11 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg-washi);
+  background-color: var(--bg-cream);
+  /* 紙のあたたかい風合い（CSSグラデーションのみ） */
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(168, 123, 67, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 40%, rgba(47, 82, 65, 0.045), transparent 42%);
   color: var(--ink-body);
   font-family: var(--font-sans);
   line-height: 1.9;
@@ -53,20 +64,20 @@ body {
 }
 
 a {
-  color: var(--ink-primary);
+  color: var(--accent-roast);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
-  transition: color 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  text-underline-offset: 0.25em;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--accent-coffee);
+  color: var(--ink-primary);
 }
 
 a:focus-visible {
-  outline: 1px solid var(--accent-coffee);
-  outline-offset: 4px;
+  outline: 2px solid var(--accent-green);
+  outline-offset: 3px;
 }
 
 .skip-link {
@@ -74,8 +85,8 @@ a:focus-visible {
   left: -9999px;
   top: 0;
   padding: 0.65rem 1.1rem;
-  background: var(--ink-primary);
-  color: var(--bg-washi);
+  background: var(--bg-wood);
+  color: var(--ink-cream);
   font-size: 0.84rem;
   z-index: 100;
 }
@@ -89,39 +100,54 @@ a:focus-visible {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 1.75rem;
+  padding: 0 1.4rem;
 }
 
 /* ==========================================================================
-   Top Header Bar (極細の線・軽やかな固定ナビ)
+   Top Header Bar (木の軒先をイメージしたあたたかいヘッダー)
    ========================================================================== */
 
 .top-bar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(251, 249, 244, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--hairline);
+  background-color: rgba(246, 239, 226, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 4px solid var(--bg-wood);
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .top-bar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  min-height: 4.1rem;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
+  gap: 1.2rem;
+  min-height: 4.3rem;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
 }
 
 .brand-logo {
-  font-family: var(--font-serif-en);
-  font-size: 1.24rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.brand-logo-en {
+  font-family: var(--font-serif-en);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--ink-primary);
+}
+
+.brand-logo-sub {
+  font-family: var(--font-serif-ja);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-green);
 }
 
 .nav-list {
@@ -129,7 +155,7 @@ a:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.4rem 1.9rem;
+  gap: 0.35rem 1.45rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -137,135 +163,168 @@ a:focus-visible {
 
 .nav-list a {
   display: inline-block;
-  padding: 0.25rem 0;
-  font-size: 0.82rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-body);
+  padding: 0.25rem 0.15rem;
+  font-family: var(--font-serif-ja);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 
 .nav-list a:hover,
 .nav-list a:focus-visible,
 .nav-list a.is-active {
-  color: var(--ink-primary);
-  border-bottom-color: var(--ink-primary);
+  color: var(--accent-green);
+  border-bottom-color: var(--accent-green);
 }
 
 /* ==========================================================================
-   1. First View (明るい和紙＋雑誌表紙のような構成)
+   1. First View (あたたかい店頭看板風＋お知らせ貼り紙)
    ========================================================================== */
 
 .hero {
-  background-color: var(--bg-washi);
-  padding: 2.2rem 0 4.8rem;
+  padding: 2.8rem 0 3.8rem;
 }
 
-.hero-meta-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.4rem 1.2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--hairline);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  color: var(--ink-muted);
+.hero-signboard {
+  padding: 3rem 2.6rem 2.7rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-mid);
+  outline: 1px solid var(--border-soft);
+  outline-offset: -8px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  text-align: center;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 2rem;
-  padding: 4.8rem 0 4.2rem;
+.hero-badge {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.24rem 1rem;
+  background-color: var(--accent-green-soft);
+  border: 1px solid rgba(47, 82, 65, 0.22);
+  border-radius: 999px;
+  font-family: var(--font-serif-ja);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-green);
 }
 
 .hero-kicker {
-  margin: 0 0 1rem;
+  margin: 0 0 0.35rem;
   font-family: var(--font-serif-en);
   font-style: italic;
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   letter-spacing: 0.1em;
-  color: var(--accent-brass);
+  color: var(--accent-amber);
 }
 
 .shop-title {
   margin: 0;
   font-family: var(--font-serif-en);
-  font-weight: 400;
-  font-size: clamp(2.8rem, 7.2vw, 4.9rem);
-  line-height: 1.04;
-  letter-spacing: 0.025em;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 3.65rem);
+  line-height: 1.12;
+  letter-spacing: 0.03em;
   color: var(--ink-primary);
 }
 
-.hero-intro {
-  margin: 1.85rem 0 0;
-  max-width: 39rem;
-  font-size: 0.96rem;
-  line-height: 1.95;
-  color: var(--ink-body);
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 1.45rem auto 1.5rem;
 }
 
+.hero-divider span:first-child,
+.hero-divider span:last-child {
+  width: 3.5rem;
+  height: 1px;
+  background-color: var(--border-mid);
+}
+
+.hero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+}
+
+.hero-intro {
+  margin: 0 auto;
+  max-width: 38rem;
+  font-size: 0.94rem;
+  line-height: 1.95;
+  color: var(--ink-body);
+  text-align: left;
+}
+
+/* 扉の営業時間プレート風 */
 .hero-hours {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2.6rem;
-  margin: 2.6rem 0 0;
-  padding-top: 1.3rem;
-  border-top: 1px solid var(--hairline);
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  margin: 2rem auto 0;
+  padding: 0.85rem 1.8rem;
+  background-color: var(--bg-paper-tint);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
 }
 
 .hero-hours-item {
   display: flex;
   align-items: baseline;
-  gap: 0.85rem;
+  gap: 0.6rem;
 }
 
 .hero-hours-item dt {
   font-size: 0.76rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--ink-muted);
 }
 
 .hero-hours-item dd {
   margin: 0;
   font-family: var(--font-serif-ja);
-  font-size: 1rem;
-  letter-spacing: 0.06em;
+  font-size: 0.98rem;
+  font-weight: 500;
   color: var(--ink-primary);
 }
 
-.hero-vertical {
-  margin: 0;
-  writing-mode: vertical-rl;
-  font-family: var(--font-serif-ja);
-  font-size: 0.88rem;
-  letter-spacing: 0.36em;
-  color: var(--ink-muted);
-  padding-left: 1.4rem;
-  border-left: 1px solid var(--hairline);
-  user-select: none;
+/* 店頭の「お知らせ」貼り紙 */
+.notice-card {
+  margin-top: 1.6rem;
+  padding: 1.35rem 1.8rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--accent-green);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
 }
 
-/* 今日のお知らせ（枠や影を抑えた極細ラインの帯） */
-.notice-bar {
-  display: grid;
-  grid-template-columns: auto 1fr;
+.notice-head {
+  display: flex;
   align-items: baseline;
-  gap: 0.6rem 1.8rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--hairline-strong);
-  border-bottom: 1px solid var(--hairline);
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
 }
 
 .notice-label {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--accent-coffee);
-  white-space: nowrap;
+  font-family: var(--font-serif-ja);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-green);
+}
+
+.notice-en {
+  font-family: var(--font-serif-en);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
 }
 
 .notice-list {
@@ -279,99 +338,77 @@ a:focus-visible {
 
 .notice-list li {
   position: relative;
-  padding-left: 1rem;
+  padding-left: 1.05rem;
 }
 
 .notice-list li::before {
   content: "・";
   position: absolute;
   left: 0;
-  color: var(--accent-brass);
+  color: var(--accent-roast);
+  font-weight: 700;
 }
 
 /* ==========================================================================
-   Common Editorial Section Grid (左見出しカラム × 右本文カラム)
+   Common Sections (落ち着いた中央見出し・親しみやすい街の喫茶リズム)
    ========================================================================== */
 
 .section {
-  padding: 6rem 0;
-  scroll-margin-top: 4.5rem;
-  background-color: var(--bg-washi);
+  padding: 4.5rem 0;
+  scroll-margin-top: 4.6rem;
 }
 
-.section-alt {
-  background-color: var(--bg-sand);
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
+.section-warm {
+  background-color: var(--bg-warm);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
 }
 
-.section-grid {
-  display: grid;
-  grid-template-columns: 14.5rem 1fr;
-  gap: 2.5rem 3.8rem;
-  align-items: start;
-}
-
-.section-side {
-  position: sticky;
-  top: 5.8rem;
-}
-
-.section-num {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-serif-en);
-  font-size: 0.9rem;
-  letter-spacing: 0.2em;
-  color: var(--ink-muted);
+.section-header {
+  margin-bottom: 2.4rem;
+  text-align: center;
 }
 
 .section-en {
   margin: 0;
   font-family: var(--font-serif-en);
   font-style: italic;
-  font-size: 1.28rem;
-  letter-spacing: 0.08em;
-  color: var(--accent-brass);
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-green);
 }
 
 .section-ja {
-  margin: 0.25rem 0 0;
+  margin: 0.15rem 0 0;
   font-family: var(--font-serif-ja);
-  font-size: 1.55rem;
+  font-size: 1.62rem;
   font-weight: 500;
-  line-height: 1.4;
   letter-spacing: 0.12em;
   color: var(--ink-primary);
 }
 
+.section-ja::after {
+  content: "";
+  display: block;
+  width: 2.8rem;
+  height: 2px;
+  margin: 0.85rem auto 0;
+  background-color: var(--border-mid);
+  border-radius: 2px;
+}
+
 .section-lead {
-  margin: 1.4rem 0 0;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--hairline-strong);
-  font-size: 0.85rem;
-  line-height: 1.85;
-  color: var(--ink-muted);
-}
-
-.section-pull {
-  margin: 1.6rem 0 0;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--hairline-strong);
-  font-family: var(--font-serif-ja);
+  margin: 1.1rem auto 0;
+  max-width: 34rem;
   font-size: 0.92rem;
-  letter-spacing: 0.16em;
-  color: var(--ink-primary);
-}
-
-.section-body {
-  min-width: 0;
+  color: var(--ink-body);
 }
 
 /* 控えめなスクロール表示 */
 .js-ready .reveal {
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
 .js-ready .reveal.is-visible {
@@ -388,35 +425,59 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   2. お品書き（Menu）— 枠を外した2カラム活字メニュー表
+   2. お品書き（Menu）— 喫茶店の紙メニュー表
    ========================================================================== */
+
+.menu-sheet {
+  padding: 2.4rem 2.4rem 2.1rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-mid);
+  outline: 1px solid var(--border-soft);
+  outline-offset: -7px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
 
 .menu-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.4rem 3.2rem;
-}
-
-.menu-group {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--ink-primary);
+  gap: 2.2rem 2.8rem;
 }
 
 .menu-group-head {
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--border-mid);
+}
+
+.menu-tag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.1rem 0.65rem;
+  background-color: var(--bg-warm);
+  border-radius: 999px;
+  font-family: var(--font-serif-ja);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-roast);
+}
+
+.menu-tag-green {
+  background-color: var(--accent-green-soft);
+  color: var(--accent-green);
 }
 
 .menu-group-title {
   margin: 0;
   font-family: var(--font-serif-ja);
-  font-size: 1.12rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--ink-primary);
 }
 
 .menu-group-note {
-  margin: 0.25rem 0 0;
+  margin: 0.2rem 0 0;
   font-size: 0.8rem;
   color: var(--ink-muted);
 }
@@ -430,35 +491,44 @@ a:focus-visible {
 .menu-item {
   display: flex;
   align-items: baseline;
-  gap: 0.7rem;
-  padding: 0.75rem 0;
+  gap: 0.65rem;
+  padding: 0.68rem 0.35rem;
+  border-radius: 4px;
   font-size: 0.96rem;
+  transition: background-color 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: rgba(168, 123, 67, 0.08);
 }
 
 .item-name {
   flex-shrink: 0;
   font-family: var(--font-serif-ja);
+  font-weight: 500;
   font-size: 1.02rem;
   color: var(--ink-primary);
 }
 
 .item-dots {
   flex: 1;
-  border-bottom: 1px dotted var(--hairline-strong);
+  border-bottom: 1px dotted var(--border-wood);
+  opacity: 0.55;
   transform: translateY(-0.28em);
 }
 
 .item-price {
   flex-shrink: 0;
+  font-family: var(--font-serif-ja);
   font-variant-numeric: tabular-nums;
-  font-size: 0.93rem;
-  color: var(--ink-body);
+  font-weight: 500;
+  color: var(--accent-roast);
 }
 
 .menu-footnote {
-  margin: 2.2rem 0 0;
+  margin: 2rem 0 0;
   padding-top: 1.1rem;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--border-soft);
   font-size: 0.8rem;
   line-height: 1.8;
   color: var(--ink-muted);
@@ -473,154 +543,171 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   3. お店と人のこと（About）— 雑誌エッセイ風の本文＋極細線の人物紹介
+   3. お店と人のこと（About）
    ========================================================================== */
 
+.story-card {
+  margin-bottom: 1.8rem;
+  padding: 1.8rem 2.1rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
 .about-subhead {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-serif-ja);
   font-size: 1.08rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.1em;
-  color: var(--ink-primary);
+  color: var(--accent-roast);
 }
 
-.prose-block {
-  max-width: 40rem;
-  margin-bottom: 3.4rem;
-  font-size: 0.95rem;
-}
-
-.prose-block p {
-  margin: 0 0 1.35rem;
-}
-
-.prose-block p:last-child {
-  margin-bottom: 0;
+.story-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.92;
+  color: var(--ink-body);
 }
 
 .staff-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.4rem 3rem;
+  gap: 1.6rem;
 }
 
-.staff-item {
-  padding-top: 1.35rem;
-  border-top: 1px solid var(--hairline-strong);
+.staff-card {
+  padding: 1.85rem 1.9rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--accent-roast);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.staff-leo {
+  border-top-color: var(--accent-green);
 }
 
 .staff-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.staff-name {
-  margin: 0;
-  font-family: var(--font-serif-en);
-  font-size: 1.7rem;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  color: var(--ink-primary);
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed var(--border-soft);
 }
 
 .staff-role {
   margin: 0;
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   color: var(--ink-muted);
+}
+
+.staff-name {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif-en);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
 }
 
 .staff-bio {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.91rem;
   line-height: 1.9;
   color: var(--ink-body);
 }
 
 /* ==========================================================================
-   4. 場所・ご案内（Access）— 引き算したショップ案内＋極細表
+   4. 場所・ご案内（Access）— 街の喫茶店のショップカード
    ========================================================================== */
 
-.access-lead {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-serif-ja);
-  font-size: 1.14rem;
-  font-weight: 500;
-  color: var(--ink-primary);
+.shop-card {
+  padding: 2.3rem 2.4rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
 }
 
 .access-directions {
-  margin: 0 0 1.2rem;
-  max-width: 40rem;
+  margin: 0 0 1.1rem;
   font-size: 0.95rem;
+  line-height: 1.92;
   color: var(--ink-body);
 }
 
-.access-summary {
-  margin: 0 0 2rem;
-  font-family: var(--font-serif-ja);
-  font-size: 0.93rem;
-  letter-spacing: 0.05em;
+.access-directions strong {
+  font-weight: 600;
   color: var(--ink-primary);
+  background: linear-gradient(transparent 66%, rgba(168, 123, 67, 0.25) 66%);
+  padding: 0 0.15em;
 }
 
-.access-directions strong {
-  font-weight: 500;
+.access-summary {
+  margin: 0 0 1.8rem;
+  padding: 0.75rem 1.1rem;
+  background-color: var(--bg-paper-tint);
+  border-radius: 4px;
+  font-family: var(--font-serif-ja);
+  font-size: 0.92rem;
   color: var(--ink-primary);
-  border-bottom: 1px solid var(--accent-brass);
-  padding-bottom: 0.08em;
 }
 
 .route-line {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem 1.2rem;
+  gap: 0.9rem 1rem;
   list-style: none;
-  margin: 0 0 2.4rem;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--hairline-strong);
-  border-bottom: 1px solid var(--hairline-strong);
+  margin: 0 0 2rem;
+  padding: 1.2rem 1rem;
+  background-color: var(--bg-cream);
+  border: 1px dashed var(--border-mid);
+  border-radius: 4px;
 }
 
 .route-line li {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  align-items: flex-start;
+  gap: 0.35rem;
   font-size: 0.83rem;
   line-height: 1.55;
   color: var(--ink-primary);
 }
 
 .route-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  color: #ffffff;
   font-family: var(--font-serif-en);
-  font-size: 0.9rem;
-  letter-spacing: 0.14em;
-  color: var(--accent-brass);
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .access-meta {
   margin: 0;
+  border-top: 1px solid var(--border-soft);
 }
 
 .access-row {
   display: grid;
   grid-template-columns: 7rem 1fr;
-  gap: 0.85rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--hairline);
+  gap: 0.8rem;
+  padding: 0.82rem 0;
+  border-bottom: 1px solid var(--border-soft);
   font-size: 0.9rem;
 }
 
 .access-row dt {
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-serif-ja);
+  font-size: 0.85rem;
   color: var(--ink-muted);
 }
 
@@ -633,33 +720,50 @@ a:focus-visible {
    5. 店内ラジオ＆英会話ポッドキャスト（Podcast & Radio）
    ========================================================================== */
 
+.radio-card {
+  padding: 2.3rem 2.4rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
 .radio-intro {
-  margin: 0 0 2rem;
-  max-width: 40rem;
-  font-size: 0.95rem;
-  line-height: 1.95;
+  margin: 0 0 1.8rem;
+  font-size: 0.94rem;
+  line-height: 1.92;
   color: var(--ink-body);
 }
 
 .radio-schedule {
-  margin: 0 0 2.2rem;
-  border-top: 1px solid var(--hairline-strong);
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--border-soft);
 }
 
 .schedule-row {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 8.5rem 1fr;
+  align-items: center;
   gap: 0.85rem;
-  padding: 0.9rem 0;
-  border-bottom: 1px solid var(--hairline);
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-soft);
   font-size: 0.92rem;
 }
 
-.schedule-row dt {
+.day-pill {
+  display: inline-block;
+  padding: 0.16rem 0.7rem;
+  background-color: var(--bg-warm);
+  border-radius: 999px;
   font-family: var(--font-serif-ja);
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--accent-coffee);
+  color: var(--accent-roast);
+}
+
+.day-pill-green {
+  background-color: var(--accent-green-soft);
+  color: var(--accent-green);
 }
 
 .schedule-row dd {
@@ -668,33 +772,47 @@ a:focus-visible {
 }
 
 .radio-action {
-  margin: 0 0 2.8rem;
+  margin: 0 0 2.2rem;
+  text-align: center;
 }
 
 .radio-cta-btn {
   display: inline-block;
-  padding: 0.85rem 2.1rem;
-  background-color: var(--ink-primary);
-  border: 1px solid var(--ink-primary);
-  color: var(--bg-washi);
-  font-size: 0.9rem;
+  padding: 0.9rem 2.3rem;
+  background-color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: var(--font-serif-ja);
+  font-size: 0.96rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-decoration: none;
+  box-shadow: 0 4px 12px rgba(47, 82, 65, 0.2);
 }
 
 .radio-cta-btn:hover,
 .radio-cta-btn:focus-visible {
-  background-color: var(--accent-coffee);
-  border-color: var(--accent-coffee);
+  background-color: #244032;
+  border-color: #244032;
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
+/* カウンターのメモ用紙のようなお便り案内枠（罫線CSSのみ） */
 .listener-note {
-  padding: 1.8rem 2rem;
-  background-color: var(--bg-sand);
-  border-top: 1px solid var(--ink-primary);
-  border-bottom: 1px solid var(--hairline-strong);
+  padding: 1.65rem 1.85rem;
+  background-color: var(--bg-paper-tint);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 1.9rem,
+    rgba(126, 105, 88, 0.14) 1.9rem,
+    rgba(126, 105, 88, 0.14) calc(1.9rem + 1px)
+  );
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--accent-roast);
+  border-radius: 4px;
 }
 
 .listener-kicker {
@@ -702,16 +820,15 @@ a:focus-visible {
   font-family: var(--font-serif-en);
   font-style: italic;
   font-size: 0.9rem;
-  letter-spacing: 0.1em;
-  color: var(--accent-brass);
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
 }
 
 .listener-title {
-  margin: 0.2rem 0 0.85rem;
+  margin: 0.15rem 0 0.7rem;
   font-family: var(--font-serif-ja);
-  font-size: 1.08rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 1.06rem;
+  font-weight: 600;
   color: var(--ink-primary);
 }
 
@@ -723,152 +840,122 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   Footer (落ち着いた奥付のような帯)
+   Footer (落ち着いた木目のブラウン帯)
    ========================================================================== */
 
 .site-footer {
-  padding: 3.4rem 0;
-  background-color: var(--bg-footer);
-  color: #d6cdc2;
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
+  padding: 3.2rem 0 3.4rem;
+  background-color: var(--bg-wood);
+  border-top: 3px solid var(--accent-green);
+  color: #d8ccbe;
+  text-align: center;
 }
 
 .footer-inner p {
-  margin: 0;
+  margin: 0 0 0.45rem;
 }
 
 .footer-brand {
   font-family: var(--font-serif-en);
-  font-size: 1.38rem;
+  font-size: 1.42rem;
   letter-spacing: 0.04em;
-  color: #faf7f2;
-  margin-bottom: 0.35rem !important;
+  color: var(--ink-cream);
 }
 
 .footer-info,
 .footer-credit {
-  font-size: 0.8rem;
-  color: #b7aca0;
+  font-size: 0.82rem;
 }
 
-.footer-right {
-  text-align: right;
+.footer-rule {
+  width: 2.8rem;
+  height: 1px;
+  margin: 1.1rem auto;
+  background-color: rgba(216, 204, 190, 0.35);
 }
 
 .footer-meta {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: baseline;
-  gap: 1.4rem;
-  margin-top: 0.5rem !important;
-  font-family: var(--font-serif-en);
-  font-size: 0.86rem;
-  letter-spacing: 0.08em;
-  color: #9e9387;
+  gap: 0.6rem 1.4rem;
+  margin-top: 0.8rem !important;
+  font-size: 0.82rem;
+  color: #bfb0a0;
 }
 
 .footer-meta a {
-  color: #faf7f2;
+  color: var(--ink-cream);
   text-decoration: none;
-  border-bottom: 1px solid rgba(250, 247, 242, 0.35);
+  border-bottom: 1px solid rgba(248, 242, 230, 0.4);
 }
 
 .footer-meta a:hover {
-  border-bottom-color: #faf7f2;
+  color: #ffffff;
+  border-bottom-color: #ffffff;
 }
 
 /* ==========================================================================
    Responsive (Tablet & Smartphone)
    ========================================================================== */
 
-@media (max-width: 860px) {
-  .section-grid {
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
-  }
-
-  .section-side {
-    position: static;
-  }
-
-  .section-lead,
-  .section-pull {
-    max-width: 34rem;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    padding: 3.2rem 0 2.8rem;
-  }
-
-  .hero-vertical {
-    display: none;
-  }
-
-  .route-line {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 680px) {
-  .container {
-    padding: 0 1.25rem;
-  }
-
+@media (max-width: 760px) {
   .top-bar-inner {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45rem;
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .brand-logo {
+    align-items: center;
   }
 
   .nav-list {
-    justify-content: flex-start;
-    gap: 0.25rem 1.2rem;
+    justify-content: center;
+    gap: 0.25rem 1.1rem;
   }
 
   .hero {
-    padding: 1.5rem 0 3.2rem;
+    padding: 1.8rem 0 2.8rem;
   }
 
-  .notice-bar {
-    grid-template-columns: 1fr;
-    gap: 0.35rem;
+  .hero-signboard {
+    padding: 2rem 1.35rem 1.9rem;
+  }
+
+  .notice-card,
+  .menu-sheet,
+  .story-card,
+  .staff-card,
+  .shop-card,
+  .radio-card {
+    padding: 1.55rem 1.35rem;
   }
 
   .section {
-    padding: 4rem 0;
+    padding: 3.4rem 0;
   }
 
   .menu-columns,
   .staff-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.6rem;
   }
 
-  .schedule-row,
-  .access-row {
+  .route-line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .access-row,
+  .schedule-row {
     grid-template-columns: 1fr;
-    gap: 0.15rem;
+    gap: 0.25rem;
   }
 
   .listener-note {
-    padding: 1.5rem 1.35rem;
-  }
-
-  .footer-right {
-    text-align: left;
-  }
-
-  .footer-meta {
-    justify-content: flex-start;
+    padding: 1.4rem 1.25rem;
   }
 }
